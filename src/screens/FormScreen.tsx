@@ -58,6 +58,9 @@ export function FormScreen({ navigation, route }: ScreenProps<'Form'>) {
 
   // ---------- date picker ----------
   const pickerValue = draft.expiry ? fromDateKey(draft.expiry) : new Date();
+  // When adding, past days are greyed out in the picker. When editing there is no limit,
+  // because an item already in the pantry may have expired and must still be editable.
+  const minimumDate = isAdding ? new Date() : undefined;
 
   const openDatePicker = () => {
     if (Platform.OS === 'android') {
@@ -65,6 +68,7 @@ export function FormScreen({ navigation, route }: ScreenProps<'Form'>) {
       DateTimePickerAndroid.open({
         value: pickerValue,
         mode: 'date',
+        minimumDate,
         onValueChange: (_event, date) => update('expiry', toDateKey(date)),
       });
     } else {
@@ -163,6 +167,7 @@ export function FormScreen({ navigation, route }: ScreenProps<'Form'>) {
             value={pickerValue}
             mode="date"
             display="inline"
+            minimumDate={minimumDate}
             onValueChange={(_event, date) => update('expiry', toDateKey(date))}
           />
         )}
