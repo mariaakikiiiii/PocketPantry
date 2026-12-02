@@ -107,7 +107,7 @@ React Native C++ build fails otherwise.
 npm test
 ```
 
-69 tests in 5 files:
+70 tests in 5 files:
 
 - `status.test.ts`: the status at **−1, 0, my threshold and my threshold + 1**, every possible threshold 2–6, `daysLeft` across months, years and a daylight-saving change, and the days text.
 - `sort.test.ts`: both sort orders, **including the tie-break**, on a list with equal days and equal names (case-insensitive).
@@ -132,11 +132,6 @@ Taken on an Android 15 emulator (Pixel 7) running the release APK.
 | Detail | Edit | Delete dialog |
 |---|---|---|
 | ![Detail](docs/screenshots/detail.png) | ![Edit](docs/screenshots/edit.png) | ![Delete](docs/screenshots/delete-dialog.png) |
-
-## Links
-
-- Screen recording: *(Google Drive / YouTube unlisted link)*
-- Android APK: *(Google Drive link)*
 
 ## One thing I would improve
 
