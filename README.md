@@ -8,6 +8,14 @@ GIN528 – Mobile Programming · Final Exam Part 1 (take-home) · USEK · Fall 2
 | **Student ID** | 202400005 |
 | **Framework** | React Native with Expo (SDK 58), TypeScript |
 
+## Links
+
+| | |
+|---|---|
+| **Repository** | https://github.com/mariaakikiiiii/PocketPantry |
+| **Demo video** | https://drive.google.com/file/d/1HP50iGpcPTbaArvWe3PMwCjgl8mRgYU1/view?usp=sharing |
+| **APK (Android)** | https://drive.google.com/file/d/1AfvpqBxHA3v1Q7JC_0vepQDUcRP2QhWP/view?usp=sharing |
+
 ## My rules
 
 My student ID is **202400005** (digits 2 0 2 4 0 0 0 0 5).
