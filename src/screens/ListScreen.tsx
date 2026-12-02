@@ -3,11 +3,11 @@ import React, { useLayoutEffect } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ScreenProps } from '../navigation';
 import { usePantry } from '../state/PantryContext';
-import { RULES } from '../config/student';
+import { RULES, STUDENT_ID, STUDENT_NAME } from '../config/student';
 import { sortItems } from '../logic/sort';
 import { daysLeft, daysText } from '../logic/dates';
 import { getStatus } from '../logic/status';
-import { formatExtraField } from '../logic/extraField';
+import { EXTRA_FIELD_LABELS, formatExtraField } from '../logic/extraField';
 import { StatusBadge } from '../components/StatusBadge';
 
 export function ListScreen({ navigation }: ScreenProps<'List'>) {
@@ -32,6 +32,16 @@ export function ListScreen({ navigation }: ScreenProps<'List'>) {
 
   return (
     <View style={styles.container}>
+      {/* Who built this app and which personal rules it follows (read from src/config/student.ts). */}
+      <View style={styles.studentBar}>
+        <Text style={styles.studentText}>
+          {STUDENT_NAME} · {STUDENT_ID}
+        </Text>
+        <Text style={styles.rulesText}>
+          Soon ≤ {RULES.soonThreshold} days · sorted by {RULES.sortOrder === 'expiry' ? 'expiry date' : 'name'} ·{' '}
+          {EXTRA_FIELD_LABELS[RULES.extraField].toLowerCase()}
+        </Text>
+      </View>
       <FlatList
         data={sorted}
         keyExtractor={(item) => item.id}
@@ -72,6 +82,15 @@ export function ListScreen({ navigation }: ScreenProps<'List'>) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F5F5F5' },
+  studentBar: {
+    backgroundColor: '#E8F5E9',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: '#C8E6C9',
+  },
+  studentText: { fontSize: 14, fontWeight: '700', color: '#1B5E20' },
+  rulesText: { fontSize: 12, color: '#2E7D32', marginTop: 2 },
   center: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },
   listContent: { padding: 12, paddingBottom: 96 },
   empty: { fontSize: 18, color: '#757575' },
